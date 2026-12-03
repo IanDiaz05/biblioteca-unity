@@ -110,6 +110,7 @@ namespace BibliotecaVR
 
             fontAsset = buttonFont;
             WireListeners();
+            PrepararTextoLectura();
         }
 
         private void Awake()
@@ -118,6 +119,23 @@ namespace BibliotecaVR
                 api = GetComponent<LibraryApiClient>();
 
             WireListeners();
+            PrepararTextoLectura();
+        }
+
+        /// <summary>
+        /// El texto de las páginas llega en HTML y se convierte a etiquetas de TMP
+        /// con HtmlToTmpConverter. Para que esas etiquetas se interpreten, el
+        /// componente de lectura debe tener Rich Text activado.
+        /// </summary>
+        private void PrepararTextoLectura()
+        {
+            if (lecturaTexto == null)
+                return;
+
+            if (!lecturaTexto.richText)
+                lecturaTexto.richText = true;
+
+            lecturaTexto.overflowMode = TextOverflowModes.Overflow;
         }
 
         private void OnEnable()
@@ -409,8 +427,10 @@ namespace BibliotecaVR
             paginaActual = Mathf.Clamp(paginaActual, 0, contenidoActual.paginas.Count - 1);
             var pagina = contenidoActual.paginas[paginaActual];
 
+            PrepararTextoLectura();
+
             if (lecturaTexto != null)
-                lecturaTexto.text = pagina != null ? pagina.texto : string.Empty;
+                lecturaTexto.text = pagina != null ? HtmlToTmpConverter.Convert(pagina.texto) : string.Empty;
 
             if (paginaIndicador != null)
                 paginaIndicador.text = "Página " + (paginaActual + 1) + " / " + contenidoActual.paginas.Count;

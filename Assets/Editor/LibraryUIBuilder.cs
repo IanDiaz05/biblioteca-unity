@@ -567,7 +567,7 @@ namespace BibliotecaVR.EditorTools
             text.alignment = TextAlignmentOptions.TopLeft;
             text.textWrappingMode = TextWrappingModes.Normal;
             text.overflowMode = TextOverflowModes.Overflow;
-            text.richText = false;
+            text.richText = true;
             text.raycastTarget = false;
             text.margin = new Vector4(24f, 20f, 24f, 20f);
 
