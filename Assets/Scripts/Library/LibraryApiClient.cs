@@ -8,7 +8,7 @@ namespace BibliotecaVR
 {
     public class LibraryApiClient : MonoBehaviour
     {
-        [SerializeField] private string baseUrl = "http://localhost:8000";
+        [SerializeField] private string baseUrl = "https://api-library.iandigitals.com";
         [SerializeField] private int timeoutSeconds = 15;
 
         public string BaseUrl

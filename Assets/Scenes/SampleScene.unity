@@ -48769,7 +48769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4161240876a8d3948b1b985d2218b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BibliotecaVR.LibraryApiClient
-  baseUrl: http://localhost:8000
+  baseUrl: https://api-library.iandigitals.com
   timeoutSeconds: 15
 --- !u!114 &1102750277
 MonoBehaviour:
